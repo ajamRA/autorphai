@@ -4,6 +4,14 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+const app = express();
+
+const corsOptions = {
+  origin: ["https://eprema.com.my", "https://www.eprema.com.my"],
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
 app.use(cors(corsOptions));
 app.options("/generate-rph", cors(corsOptions)); // preflight
 app.use(express.json({ limit: "20mb" }));
@@ -11,6 +19,7 @@ app.use(express.json({ limit: "20mb" }));
 const PORT = process.env.PORT || 8787;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const APP_TOKEN = process.env.APP_TOKEN || "";
+
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
